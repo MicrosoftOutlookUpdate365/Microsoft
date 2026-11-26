@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensibilisation Cybersécurité - Bamboo EMF</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Décorations Bambous sur les bords */
+        .bamboo-decor {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .bamboo-bottom-left {
+            bottom: -10px;
+            left: -10px;
+            width: 240px;
+            height: auto;
+        }
+
+        .bamboo-top-right {
+            top: -10px;
+            right: -10px;
+            width: 220px;
+            height: auto;
+            transform: rotate(180deg);
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            width: 100%;
+            max-width: 650px;
+            border-radius: 20px;
+            border-top: 8px solid #2e7d32;
+            box-shadow: 0 15px 35px rgba(27, 94, 32, 0.18);
+            padding: 35px 30px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e8f5e9;
+        }
+
+        .logo {
+            max-height: 75px;
+            width: auto;
+            display: inline-block;
+        }
+
+        .media-wrapper {
+            background-color: #f9fbf9;
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid #dcedc8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-item {
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .fade-out {
+            opacity: 0;
+        }
+
+        .footer-bar {
+            margin-top: 25px;
+            height: 4px;
+            width: 60px;
+            background: #43a047;
+            border-radius: 2px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Adaptation sur petits écrans (mobiles) */
+        @media (max-width: 768px) {
+            .bamboo-bottom-left {
+                width: 140px;
+                opacity: 0.5;
+            }
+            .bamboo-top-right {
+                width: 130px;
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Bambous de Chine coin bas-gauche -->
+    <svg class="bamboo-decor bamboo-bottom-left" viewBox="0 0 250 380" xmlns="http://w3.org">
+        <g fill="#2e7d32">
+            <rect x="35" y="260" width="16" height="120" rx="3"/>
+            <rect x="35" y="140" width="16" height="114" rx="3"/>
+            <rect x="35" y="30" width="16" height="104" rx="3"/>
+            <rect x="32" y="255" width="22" height="5" rx="2" fill="#1b5e20"/>
+            <rect x="32" y="135" width="22" height="5" rx="2" fill="#1b5e20"/>
+            <rect x="32" y="26" width="22" height="5" rx="2" fill="#1b5e20"/>
+        </g>
+
+        <g fill="#43a047" transform="rotate(6 80 380)">
+            <rect x="75" y="280" width="13" height="100" rx="3"/>
+            <rect x="75" y="180" width="13" height="95" rx="3"/>
+            <rect x="75" y="90" width="13" height="85" rx="3"/>
+            <rect x="73" y="276" width="17" height="4" rx="2" fill="#2e7d32"/>
+            <rect x="73" y="176" width="17" height="4" rx="2" fill="#2e7d32"/>
+            <rect x="73" y="86" width="17" height="4" rx="2" fill="#2e7d32"/>
+        </g>
+
+        <path d="M51 255 Q95 225 135 235 Q95 255 51 258 Z" fill="#388e3c"/>
+        <path d="M51 256 Q105 250 140 270 Q95 270 51 258 Z" fill="#66bb6a"/>
+        <path d="M51 136 Q100 100 150 110 Q105 135 51 139 Z" fill="#2e7d32"/>
+        <path d="M51 137 Q110 130 155 150 Q100 152 51 139 Z" fill="#4caf50"/>
+        <path d="M35 195 Q10 170 0 185 Q15 200 35 198 Z" fill="#43a047"/>
+        <path d="M92 180 Q135 150 180 160 Q140 185 92 183 Z" fill="#66bb6a"/>
+        <path d="M88 90 Q130 55 175 65 Q135 90 88 93 Z" fill="#388e3c"/>
+        <path d="M45 30 Q85 0 125 10 Q90 30 45 33 Z" fill="#66bb6a"/>
+    </svg>
+
+    <!-- Bambous de Chine coin haut-droit -->
+    <svg class="bamboo-decor bamboo-top-right" viewBox="0 0 250 380" xmlns="http://w3.org">
+        <g fill="#2e7d32">
+            <rect x="35" y="260" width="16" height="120" rx="3"/>
+            <rect x="35" y="140" width="16" height="114" rx="3"/>
+            <rect x="35" y="45" width="16" height="89" rx="3"/>
+            <rect x="32" y="255" width="22" height="5" rx="2" fill="#1b5e20"/>
+            <rect x="32" y="135" width="22" height="5" rx="2" fill="#1b5e20"/>
+        </g>
+        <g fill="#43a047" transform="rotate(5 80 380)">
+            <rect x="75" y="280" width="13" height="100" rx="3"/>
+            <rect x="75" y="185" width="13" height="90" rx="3"/>
+            <rect x="73" y="276" width="17" height="4" rx="2" fill="#2e7d32"/>
+            <rect x="73" y="181" width="17" height="4" rx="2" fill="#2e7d32"/>
+        </g>
+        <path d="M51 255 Q95 225 135 235 Q95 255 51 258 Z" fill="#388e3c"/>
+        <path d="M51 136 Q100 100 150 110 Q105 135 51 139 Z" fill="#4caf50"/>
+        <path d="M92 185 Q135 155 180 165 Q140 190 92 188 Z" fill="#66bb6a"/>
+        <path d="M45 45 Q85 15 125 25 Q90 45 45 48 Z" fill="#66bb6a"/>
+    </svg>
+
+    <!-- Carte centrale -->
+    <div class="card">
+        <header class="header">
+            <img src="Bamboo.png" alt="Logo Bamboo EMF" class="logo">
+        </header>
+
+        <main class="media-wrapper">
+            <img id="campaign-media" src="Phishinganime.gif" alt="Sensibilisation Phishing" class="media-item">
+        </main>
+
+        <div class="footer-bar"></div>
+    </div>
+
+    <script>
+        const mediaElement = document.getElementById('campaign-media');
+        const visuels = ['Phishinganime1.gif', 'ClicsurLien.svg'];
+        let indexActuel = 0;
+
+        // Change l'image toutes les 10 secondes (10 000 millisecondes)
+        setInterval(() => {
+            // Petit effet de fondu sortant
+            mediaElement.classList.add('fade-out');
+
+            setTimeout(() => {
+                // Alterne entre 0 (Phishinganime.gif) et 1 (ClicsurLien.svg)
+                indexActuel = (indexActuel + 1) % visuels.length;
+                mediaElement.src = visuels[indexActuel];
+
+                // Réapparition en fondu
+                mediaElement.classList.remove('fade-out');
+            }, 400);
+        }, 10000);
+    </script>
+
+</body>
+</html>
